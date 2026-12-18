@@ -79,7 +79,7 @@
     color: #541226; transform: scale(0.9); transition: transform 0.35s;
   }
   #cardModal.show #cardBox { transform: scale(1); }
-  #cardBox h2 { margin: 0 0 18px; font-size: 1.55rem; }
+  #cardBox h2 { margin: 0 0 18px; font-size: 1.5rem; line-height: 1.3; }
   #cardBox button {
     border: 0; border-radius: 999px; padding: 0.65rem 1.4rem;
     background: #c81d4e; color: #fff; font: 700 0.95rem system-ui, sans-serif; cursor: pointer;
@@ -103,7 +103,7 @@
 
 <div id="cardModal">
   <div id="cardBox">
-    <h2>Ева я тебя люблю)</h2>
+    <h2>Ева я тебя очень сильно люблю)🥹</h2>
     <button id="closeCard">Закрыть</button>
   </div>
 </div>
@@ -650,7 +650,7 @@ function resize() {
 }
 addEventListener('resize', resize); resize();
 
-// ---------- tap/click interaction on bouquet ----------
+// ---------- tap/click interaction on bouquet (bounce + chime only) ----------
 const raycaster = new THREE.Raycaster(), ptr = new THREE.Vector2();
 let bounceVel = 0, bounceY = 0;
 renderer.domElement.addEventListener('pointerdown', ev => {
@@ -660,7 +660,6 @@ renderer.domElement.addEventListener('pointerdown', ev => {
   raycaster.setFromCamera(ptr, camera);
   const hits = raycaster.intersectObject(bouquet, true);
   if (hits.length > 0) {
-    burst(hits[0].point);
     bounceVel = 2.6;
     playChime();
   }
