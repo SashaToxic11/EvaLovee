@@ -72,16 +72,34 @@
   }
   #cardModal.show { opacity: 1; pointer-events: auto; }
   #cardBox {
-    max-width: 360px; width: 100%; padding: 28px 24px; border-radius: 26px; text-align: center;
+    max-width: 360px; width: 100%; padding: 30px 24px; border-radius: 26px; text-align: center;
     background: linear-gradient(155deg, rgba(255, 246, 249, 0.96), rgba(255, 224, 234, 0.94));
     border: 2px solid rgba(232, 196, 116, 0.65);
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(255, 110, 155, 0.3);
     color: #541226; transform: scale(0.9); transition: transform 0.35s;
+    display: flex; flex-direction: column; align-items: center;
   }
   #cardModal.show #cardBox { transform: scale(1); }
-  #cardBox h2 { margin: 0 0 18px; font-size: 1.5rem; line-height: 1.3; }
+  #cardBox h2 {
+    margin: 0 0 20px;
+    font-size: clamp(1.25rem, 4.8vw, 1.52rem);
+    line-height: 1.35;
+    text-align: center;
+    text-wrap: balance;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.32em;
+  }
+  #cardBox .emoji {
+    display: inline-block;
+    line-height: 1;
+    vertical-align: middle;
+    font-size: 1.15em;
+  }
   #cardBox button {
-    border: 0; border-radius: 999px; padding: 0.65rem 1.4rem;
+    border: 0; border-radius: 999px; padding: 0.68rem 1.5rem;
     background: #c81d4e; color: #fff; font: 700 0.95rem system-ui, sans-serif; cursor: pointer;
   }
   #fallback {
@@ -103,7 +121,7 @@
 
 <div id="cardModal">
   <div id="cardBox">
-    <h2>Ева я тебя очень сильно люблю)🥹</h2>
+    <h2>Ева я тебя очень сильно люблю) <span class="emoji">🥹</span></h2>
     <button id="closeCard">Закрыть</button>
   </div>
 </div>
@@ -650,7 +668,7 @@ function resize() {
 }
 addEventListener('resize', resize); resize();
 
-// ---------- tap/click interaction on bouquet (bounce + chime only) ----------
+// ---------- tap/click interaction on bouquet (bounce only, no chime) ----------
 const raycaster = new THREE.Raycaster(), ptr = new THREE.Vector2();
 let bounceVel = 0, bounceY = 0;
 renderer.domElement.addEventListener('pointerdown', ev => {
@@ -661,7 +679,6 @@ renderer.domElement.addEventListener('pointerdown', ev => {
   const hits = raycaster.intersectObject(bouquet, true);
   if (hits.length > 0) {
     bounceVel = 2.6;
-    playChime();
   }
 });
 
